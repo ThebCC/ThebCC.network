@@ -1,4 +1,4 @@
-﻿name: Release ThebCC Peerfinder
+name: Release ThebCC Peerfinder
 
 on:
   push:
@@ -8,6 +8,10 @@ on:
 
 permissions:
   contents: write
+
+defaults:
+  run:
+    working-directory: "ThebCC.network - bitconnectNode PeerFinder Distributor Widget"
 
 jobs:
   verify-and-package:
@@ -28,8 +32,8 @@ jobs:
 
       - name: Create release archive
         run: |
-          mkdir -p dist
-          zip -r "dist/ThebCC.network-bitconnectNode-Peerfinder-Distributor-Widget.zip" \
+          mkdir -p "$GITHUB_WORKSPACE/dist"
+          zip -r "$GITHUB_WORKSPACE/dist/ThebCC.network-bitconnectNode-Peerfinder-Distributor-Widget.zip" \
             assets screenshots src tests .gitignore build_unix.sh build_windows.ps1 README.md \
             -x "*/__pycache__/*" "*.pyc"
 
