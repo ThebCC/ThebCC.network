@@ -2,6 +2,12 @@
 
 A buttonless, RAM-only, watch-only, zero-RPC dual-chain P2P telemetry base for **BitConnect (`BCC`)** and **BitConnectX (`BCCX`)** under `ThebCC.network`.
 
+## Screenshots
+
+| Dashboard Live |
+| :---: |
+| ![ Dashboard Live](screenshots/dashboard-live.PNG) |
+
 ## Overview
 
 `bitconnectPython Dual-Chain Light-Node` is a low-footprint, in-process peer-to-peer observer built to sit underneath desktop explorers, overlays, and interactive software. Rather than replicating full-node storage or exposing local RPC surfaces, it speaks the wire framing of both networks in volatile memory—maintaining a persistent watch ring, scouting candidate peers in parallel, checking Scrypt header linkage where headers are retrieved, and publishing immutable snapshots through a read-only facade.
