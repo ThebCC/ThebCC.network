@@ -19,7 +19,7 @@ import light_headers_probe as probe
 
 class WireAndCrawlerTests(unittest.TestCase):
     def test_version_and_user_agent_single_source(self) -> None:
-        self.assertEqual(probe.RELEASE_VERSION, "2.4")
+        self.assertEqual(probe.RELEASE_VERSION, "1.0")
         self.assertEqual(probe.CHAINS["bcc"]["user_agent"], probe.USER_AGENT)
         self.assertEqual(probe.CHAINS["bccx"]["user_agent"], probe.USER_AGENT)
         self.assertEqual(mesh.SCHEMA_VERSION, probe.SCHEMA_VERSION)
