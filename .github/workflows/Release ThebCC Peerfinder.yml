@@ -1,0 +1,40 @@
+﻿name: Release ThebCC Peerfinder
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  verify-and-package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile and run tests
+        run: |
+          python3 -m py_compile src/addnode_widget.py src/active_mesh_crawler.py src/light_headers_probe.py src/export_peers.py src/soak_check.py
+          python3 -m unittest discover -s tests -v
+
+      - name: Create release archive
+        run: |
+          mkdir -p dist
+          zip -r "dist/ThebCC.network-bitconnectNode-Peerfinder-Distributor-Widget.zip" \
+            assets screenshots src tests .gitignore build_unix.sh build_windows.ps1 README.md \
+            -x "*/__pycache__/*" "*.pyc"
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/ThebCC.network-bitconnectNode-Peerfinder-Distributor-Widget.zip
