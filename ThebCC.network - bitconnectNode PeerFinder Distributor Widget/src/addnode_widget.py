@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
+import sys
 import platform
 import tkinter as tk
 from tkinter import font as tkfont
@@ -165,6 +166,11 @@ class AddnodeWidgetApp:
         self._tick()
 
     def _resolve_assets_dir(self) -> Path:
+        meipass = getattr(sys, "_MEIPASS", None)
+        if meipass:
+            bundled = Path(meipass) / "assets"
+            if bundled.exists():
+                return bundled
         here = Path(__file__).resolve()
         for candidate in (here.parent.parent / "assets", here.parent / "assets", Path.cwd() / "assets"):
             if candidate.exists():
