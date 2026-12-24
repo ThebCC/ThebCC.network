@@ -60,7 +60,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ThebCC-Peerfinder-linux-x64
-          path: dist/ThebCC-Peerfinder-linux-x64
+          path: "ThebCC.network - bitconnectNode PeerFinder Distributor Widget/dist/ThebCC-Peerfinder-linux-x64"
 
   build-windows:
     needs: verify-and-tests
@@ -89,7 +89,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ThebCC-Peerfinder-windows-x64
-          path: dist\ThebCC-Peerfinder-windows-x64.exe
+          path: "ThebCC.network - bitconnectNode PeerFinder Distributor Widget/dist/ThebCC-Peerfinder-windows-x64.exe"
 
   build-macos:
     needs: verify-and-tests
@@ -118,7 +118,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ThebCC-Peerfinder-macos
-          path: dist/ThebCC-Peerfinder-macos
+          path: "ThebCC.network - bitconnectNode PeerFinder Distributor Widget/dist/ThebCC-Peerfinder-macos"
 
   package-and-release:
     needs: [verify-and-tests, build-linux, build-windows, build-macos]
