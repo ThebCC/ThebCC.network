@@ -51,15 +51,16 @@ jobs:
       - name: Build Linux / Ubuntu binary
         run: |
           chmod +x build_unix.sh
-          ./build_unix.sh || pyinstaller --noconfirm --onefile --windowed --name "ThebCC-Peerfinder-linux-x64" --paths src --add-data "assets:assets" src/addnode_widget.py
+          ./build_unix.sh
+          if [ -f dist/ThebCC-Peerfinder ]; then
+            cp -f dist/ThebCC-Peerfinder dist/ThebCC-Peerfinder-linux-x64
+          fi
 
       - name: Upload Linux artifact
         uses: actions/upload-artifact@v4
         with:
           name: ThebCC-Peerfinder-linux-x64
-          path: |
-            dist/*
-            !dist/*.zip
+          path: dist/ThebCC-Peerfinder-linux-x64
 
   build-windows:
     needs: verify-and-tests
@@ -80,15 +81,15 @@ jobs:
         shell: pwsh
         run: |
           .\build_windows.ps1
-          if (Test-Path "dist\addnode_widget.exe") {
-            Copy-Item "dist\addnode_widget.exe" "dist\ThebCC-Peerfinder-windows-x64.exe" -Force
+          if (Test-Path "dist\ThebCC-Peerfinder.exe") {
+            Copy-Item "dist\ThebCC-Peerfinder.exe" "dist\ThebCC-Peerfinder-windows-x64.exe" -Force
           }
 
       - name: Upload Windows artifact
         uses: actions/upload-artifact@v4
         with:
           name: ThebCC-Peerfinder-windows-x64
-          path: dist\*.exe
+          path: dist\ThebCC-Peerfinder-windows-x64.exe
 
   build-macos:
     needs: verify-and-tests
@@ -108,15 +109,16 @@ jobs:
       - name: Build macOS app bundle
         run: |
           chmod +x build_unix.sh
-          ./build_unix.sh || pyinstaller --noconfirm --onefile --windowed --name "ThebCC-Peerfinder-macos" --paths src --add-data "assets:assets" src/addnode_widget.py
+          ./build_unix.sh
+          if [ -f dist/ThebCC-Peerfinder ]; then
+            cp -f dist/ThebCC-Peerfinder dist/ThebCC-Peerfinder-macos
+          fi
 
       - name: Upload macOS artifact
         uses: actions/upload-artifact@v4
         with:
           name: ThebCC-Peerfinder-macos
-          path: |
-            dist/*
-            !dist/*.zip
+          path: dist/ThebCC-Peerfinder-macos
 
   package-and-release:
     needs: [verify-and-tests, build-linux, build-windows, build-macos]
@@ -129,11 +131,14 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           path: artifacts
+          merge-multiple: true
 
       - name: Create source and binary release bundle
         run: |
           mkdir -p "$GITHUB_WORKSPACE/dist"
-          find artifacts -type f -exec cp -f {} "$GITHUB_WORKSPACE/dist/" \;
+          if [ -d artifacts ]; then
+            find artifacts -type f -exec cp -f {} "$GITHUB_WORKSPACE/dist/" \;
+          fi
           zip -r "$GITHUB_WORKSPACE/dist/ThebCC.network-bitconnectNode-Peerfinder-Distributor-Widget-source.zip" \
             assets screenshots src tests .gitignore build_unix.sh build_windows.ps1 README.md \
             -x "*/__pycache__/*" "*.pyc"
